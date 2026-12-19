@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {images} from '@/features/content/public';
 import {registerPhoto} from '@/features/administration/actions';
 import {MediaUpload} from '@/components/admin/media-upload';
@@ -9,7 +10,7 @@ export default async function Media({searchParams}:{searchParams:Promise<Record<
  const {data,error}=await db.from('media_assets').select('*').order('created_at',{ascending:false});
  const available=images.filter(image=>!data?.some(item=>item.src===image.src));
  const categories=['hotel','rooms','garden','interiors','seasonal'];
- return <><h1>Media library</h1>{query.error&&<p role="alert" className="form-error">The media change could not be completed.</p>}{query.saved&&<p className="notice" role="status">Media saved.</p>}
+ return <><h1>Media library</h1><p>Upload a photo here, then select it in a room or section and save. <Link className="underline" href="/admin/preview">Preview saved entries</Link></p>{query.error&&<p role="alert" className="form-error">The media change could not be completed.</p>}{query.saved&&<p className="notice" role="status">Media saved. Assign photos to an entry to show them on the website.</p>}
  {!error&&available.length>0&&<details className="notice"><summary>Reuse website photos ({available.length})</summary>
  <p>Choose a verified photo to make it available in room, hero and page editors. This does not change the gallery or the original file.</p>
  <div className="room-grid">{available.map(image=><form key={image.src} action={registerPhoto}>

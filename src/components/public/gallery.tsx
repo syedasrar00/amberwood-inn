@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import {isHotelUpload} from '@/features/media/source';
 import {ChevronLeft,ChevronRight,X,Maximize2} from 'lucide-react';
 import {useRef,useState} from 'react';
 import type {Photo} from '@/features/content/public';
@@ -21,7 +22,7 @@ export function Gallery({images,filters=true}:{images:Photo[];filters?:boolean})
  {current&&<div className="lightbox-inner" onTouchStart={e=>{start.current=e.touches[0].clientX}} onTouchEnd={e=>{if(start.current!==null&&Math.abs(e.changedTouches[0].clientX-start.current)>45)move(e.changedTouches[0].clientX<start.current?1:-1);start.current=null}}>
  <button type="button" className="close" autoFocus aria-label="Close image" onClick={()=>dialog.current?.close()}><X/></button>
  <button type="button" aria-label="Previous image" onClick={()=>move(-1)}><ChevronLeft/></button>
- <figure key={current.src} className="lightbox-photo"><Image src={current.src} alt={current.alt} width={720} height={1280} sizes="75vw"/><figcaption>{current.alt}</figcaption></figure>
+ <figure key={current.src} className="lightbox-photo"><Image unoptimized={isHotelUpload(current.src)} src={current.src} alt={current.alt} width={720} height={1280} sizes="75vw"/><figcaption>{current.alt}</figcaption></figure>
  <button type="button" aria-label="Next image" onClick={()=>move(1)}><ChevronRight/></button></div>}
  </dialog></>;
 }

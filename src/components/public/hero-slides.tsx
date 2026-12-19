@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import {isHotelUpload} from '@/features/media/source';
 import Link from 'next/link';
 import {ArrowDown,ArrowRight,ChevronLeft,ChevronRight,Pause,Play} from 'lucide-react';
 import {useEffect,useRef,useState} from 'react';
@@ -56,7 +57,7 @@ export function HeroSlides({slides}:{slides:Slide[]}){
  {slides.length>1&&<div className="hero-dots" role="group" aria-label="Hero photographs">
  <button type="button" className="hero-step" data-hero-rotation aria-label={paused?'Play hero slideshow':'Pause hero slideshow'} onClick={()=>setPaused(current=>!current)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>
  <button type="button" className="hero-step" aria-label="Previous hero slide" onClick={()=>step(-1)}><ChevronLeft size={19}/></button>
- {slides.map((item,position)=><button type="button" key={position} aria-label={'Show photo '+(position+1)+': '+item.caption} aria-pressed={position===index} onClick={()=>select(position)}><Image src={item.image.src} alt="" width={80} height={48} style={{objectPosition:item.image.position}}/></button>)}
+ {slides.map((item,position)=><button type="button" key={position} aria-label={'Show photo '+(position+1)+': '+item.caption} aria-pressed={position===index} onClick={()=>select(position)}><Image unoptimized={isHotelUpload(item.image.src)} src={item.image.src} alt="" width={80} height={48} style={{objectPosition:item.image.position}}/></button>)}
  <button type="button" className="hero-step" aria-label="Next hero slide" onClick={()=>step(1)}><ChevronRight size={19}/></button>
  </div>}
  <span className="sr-only" aria-live={paused?'polite':'off'}>Slide {index+1} of {slides.length}: {slide.title} {slide.accent}</span>

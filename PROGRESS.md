@@ -59,3 +59,17 @@ Lint, TypeScript, isolated build, 15 local tests and 13 public browser checks pa
 
 ## Vercel deployment configuration
 Added Next.js preset, npm ci, Node 22.x, CLI exclusions, origin fallback and admin photo tracing. Updated README. Lint and local production build passed. Verified simulated preview and production origins in separate processes and all eight approved images in the media function trace. No hosted deployment, remote configuration changes or live tests.
+
+## Resend verification
+The application mail helper used the configured sender and live Resend API with the provider's simulated delivery address. Resend reported delivered. Captured the log in memory only. Read-only settings check found no hotel notification recipient. No guest or staff email, production database write or real inbox test. Three email unit tests passed.
+
+## Guest browser email test
+Used mobile Chromium to submit homepage dates, occupancy and requests through both the availability form and a sample room enquiry. Local simulated Supabase data, rate checks, quote, recipient and receipt. Live Resend reported delivered to its simulator for contact, new-reservation and acknowledgement. No hotel data changes or real inbox delivery.
+
+## Authorized hotel notification check
+Configured the requested private notification recipient. Submitted one labeled contact enquiry AW-191226 through the mobile browser. Verified guest confirmation, stored enquiry, sent log and Resend delivered event to the intended address. Inbox placement unverified. No reservation created.
+
+## Admin preview and placeholder photos
+
+Uploaded five stock photos through the signed-in Media form, then created ten unpublished editorial and room drafts through the respective editors. No published entries modified. The sample room has zero inventory. Media files reside in the public Storage bucket and are labeled Sample only. Use Website preview to edit or remove individual samples, then Media to delete unused photos. Replace stock images and verify all details before publishing. The existing development-room was already published without a cover when checked.
+Reproduced an optimizer rejection of the Supabase host and verified that direct WebP rendering fixes it. Confirmed all five uploads decode after refresh, all ten draft images render in the mobile preview, and the hero thumbnail, editor and pre-upload preview work. No samples visible on home, rooms, gallery or contact. Standard build passed, 17 tests passed, disposable concurrency skipped. Lint had four unrelated warnings in .github/modernize. No deployment or deletion test.

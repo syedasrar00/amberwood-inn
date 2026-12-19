@@ -8,7 +8,7 @@ import {navigation} from '@/features/administration/modules';
 const groups=[
  {title:'Operations',icon:CalendarDays,keys:['','reservations','availability','enquiries']},
  {title:'Accommodation',icon:BedDouble,keys:['rooms','pricing','amenities']},
- {title:'Website',icon:PanelsTopLeft,keys:['layout','content','hero','pages','gallery','experiences','dining','testimonials','faqs']},
+ {title:'Website',icon:PanelsTopLeft,keys:['preview','layout','content','hero','pages','gallery','experiences','dining','testimonials','faqs']},
  {title:'Library',icon:Images,keys:['media']},
  {title:'Management',icon:Settings,keys:['settings','private-settings','users','audit-logs']}
 ];

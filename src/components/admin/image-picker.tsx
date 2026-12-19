@@ -1,10 +1,12 @@
 'use client';
+import {FilePreview} from './file-preview';
 import Image from 'next/image';
 import {useRef,useState,useTransition} from 'react';
 import {uploadOne} from '@/features/administration/actions';
 import {MAX_UPLOAD_BYTES} from '@/features/media/validation';
 export type Asset={id:string;label:string;src:string};
 export function ImagePicker({name,label,assets,value,room=false}:{name:string;label:string;assets:Asset[];value:string;room?:boolean}){
+ const [files,setFiles]=useState<File[]>([]);
  const [id,select]=useState(value);
  const [added,setAdded]=useState<Asset[]>([]);
  const [pending,start]=useTransition();
@@ -25,17 +27,20 @@ export function ImagePicker({name,label,assets,value,room=false}:{name:string;la
  const result=await uploadOne(data);
  if(!result)throw new Error();
  setAdded([...added,result]);select(result.id);
+ setFiles([]);
  if(file.current)file.current.value='';
  if(alt.current)alt.current.value='';
  }catch{setError('Upload failed. Check the image format and try again.')}
  });
  }
  return <div className="picker wide">
- {current&&<Image width={150} height={96} src={current.src} alt={current.label} unoptimized/>}
+ {current&&<figure><Image width={620} height={350} src={current.src} alt={current.label} unoptimized/>
+ <figcaption>{current.label} ? {id===value?'Saved selection':'Selected in library. Save the form to apply.'}</figcaption></figure>}
  <label>{label}<select name={name} value={id} onChange={event=>select(event.target.value)}><option value="">No image</option>{list.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
  <details><summary>Upload a new photo</summary>
  <p>Approved photos only. Uploading adds the image to the public library immediately. Save the record to use it here.</p>
- <label>JPEG, PNG or WebP · 3.8 MB max<input type="file" ref={file} accept="image/jpeg,image/png,image/webp"/></label>
+ <label>JPEG, PNG or WebP · 3.8 MB max<input type="file" ref={file} onChange={e=>{setError('');setFiles(Array.from(e.target.files??[]))}} accept="image/jpeg,image/png,image/webp"/></label>
+ <FilePreview files={files}/>
  <label>Describe the photo for screen readers<input ref={alt} maxLength={220}/></label>
  <button className="button outline" type="button" disabled={pending} onClick={upload}>{pending?'Uploading…':'Upload and select'}</button>
  {error&&<p role="alert">{error}</p>}</details></div>

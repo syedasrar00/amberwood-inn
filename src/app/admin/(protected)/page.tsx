@@ -14,7 +14,7 @@ export default async function Dashboard(){
  ] as const):null;
  const metrics={categories:'Room categories',inventory:'Total inventory',new:'New enquiries',pending:'Pending enquiries',confirmed:'Confirmed reservations',cancelled:'Cancelled reservations',arrivals:'Upcoming check-ins',departures:'Upcoming check-outs'};
  const totals: {currency:string;total:number}[]=stats.data?.booking_value??[];
- return <><h1>Hotel overview</h1>{role==='admin'&&<div className="quick-links">{[['layout','Arrange homepage'],['rooms/new','Add a room'],['hero','Edit hero slides'],['media','Upload photos'],['pages','Manage pages']].map(([route,label])=><Link key={route} href={'/admin/'+route}>{label} ↗</Link>)}</div>}{checks&&<section className="setup-panel"><h2>Website setup</h2>
+ return <><h1>Hotel overview</h1>{role==='admin'&&<div className="quick-links">{[['preview','Preview content'],['layout','Arrange homepage'],['rooms/new','Add a room'],['hero','Edit hero slides'],['media','Upload photos'],['pages','Manage pages']].map(([route,label])=><Link key={route} href={'/admin/'+route}>{label} ↗</Link>)}</div>}{checks&&<section className="setup-panel"><h2>Website setup</h2>
  {checks.some(check=>check.error)?<p role="alert">Some setup checks could not load.</p>:<>
  <Link href="/admin/enquiries">Open guest messages and availability requests ({checks[2].count})</Link>
  {!checks[0].count&&<Link href="/admin/rooms">No published rooms. Verify room details, inventory and rates before publishing to enable estimates.</Link>}

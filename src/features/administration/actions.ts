@@ -174,8 +174,10 @@ export async function saveLayout(version:string,form:FormData){
 }
 export async function removeEntry(section:string,id:string){
  const {db}=await requireTeam(true);
- if(!Object.hasOwn(modules,section)||!modules[section].fields.some(field=>field.key==='title')||!uuid.safeParse(id).success)redirect('/admin');
- const {error}=await db.from(modules[section].table).delete().eq('id',id).eq('published',false).select('id').single();
+ if(!Object.hasOwn(modules,section)||(section!=='rooms'&&!modules[section].fields.some(field=>field.key==='title'))||!uuid.safeParse(id).success)redirect('/admin');
+ const draft=db.from(modules[section].table).delete().eq('id',id).eq('published',false);
+ if(section==='rooms')draft.eq('slug','sample-guest-room').eq('inventory',0);
+ const {error}=await draft.select('id').single();
  revalidatePath('/','layout');
  redirect('/admin/'+section+(error?'?error=1':'?saved=1'));
 }
