@@ -1,0 +1,59 @@
+.admin-shell{background:#f5f6f3;grid-template-columns:248px minmax(0,1fr);font-size:14px;line-height:1.55}
+.admin-shell .admin-sidebar{display:block;background:#142f29;position:sticky;top:0;height:100dvh;overflow:auto;padding:24px 16px;scrollbar-width:thin}
+.admin-brand{display:flex;align-items:center;justify-content:space-between;padding:8px}
+.admin-brand button{display:none}
+.admin-links nav strong,.admin-links a{display:flex;align-items:center;gap:9px;padding:7px 12px}
+.admin-links nav strong{font-size:10px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:#dec399;margin-top:15px}
+.admin-links a{color:#e0ece6;border-radius:8px;line-height:1.45}
+.admin-links a:hover{background:#ffffff12}
+.admin-links a[aria-current]{background:#e3eddf;color:#19372d;font-weight:650}
+.admin-links>a{margin:22px 0 10px;border-top:1px solid #ffffff24;padding-top:17px}
+.admin-main{min-width:0;max-width:1480px;width:100%;margin:0 auto;padding:clamp(16px,4vw,56px)}
+.admin-main nav[aria-label=Breadcrumb]{color:#54655d;font-size:13px}
+.admin-main .button,.admin-links .button{font:600 13px var(--body);letter-spacing:0;text-transform:none;border-radius:8px;min-height:40px;padding:10px 16px}
+.admin-main .form-grid,.layout-list,.admin-main .metrics>div,.admin-main .admin-table{border:1px solid #dce3dd;background:#fff;border-radius:15px;box-shadow:0 3px 8px #143a2705}
+.admin-main .form-grid,.layout-list{padding:clamp(14px,2vw,28px);gap:20px;max-width:940px;margin:20px 0}
+.admin-main .form-grid :is(input:not([type=checkbox]),textarea,select),.admin-main .filters :is(input,select){border-radius:7px;border-color:#ccd6cf;background:#fbfcfb;width:100%}
+.admin-main label{min-width:0}
+.admin-main input[type=checkbox]{accent-color:#215341;width:17px;height:17px}
+.admin-main :focus-visible,.admin-sidebar :focus-visible{outline:3px solid #b18a47;outline-offset:2px}
+.admin-main .metrics>div{padding:18px;color:#58665f;font-size:13px}
+.admin-main .metrics strong{color:#163c30;margin-top:6px;font-size:26px}
+.admin-main .admin-table th{background:#edf1ec;text-transform:capitalize;color:#465c52;font-size:12px}
+.admin-main .admin-table td{padding:15px;max-width:360px;white-space:normal;overflow-wrap:anywhere}
+.admin-main .admin-table tbody tr:hover{background:#f7faf7}
+.badge{display:inline-block;background:#f4efe4;color:#805c27;border-radius:20px;padding:4px 10px;font-size:12px}
+.badge.live{background:#e4f3e9;color:#205b39}
+.quick-links,.layout-item,.layout-item>div,.layout-list label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quick-links{margin:16px 0 24px}
+.quick-links a,.layout-item button{border:1px solid #cedbd1;border-radius:8px;padding:10px 14px;background:white;color:#214738;font-weight:600;font-size:13px}
+.quick-links a:hover,.layout-item button:hover{background:#eaf0eb}
+.layout-item{justify-content:space-between;padding:12px 0;border-bottom:1px solid #e6ebe5}
+.layout-item label{font-weight:600;overflow-wrap:anywhere}
+.layout-item:has(:not(:checked)[type=checkbox]) label{color:#69766f;font-weight:400}
+.layout-item a{font-size:13px;text-decoration:underline}
+.layout-item button{padding:8px}
+.layout-item button:disabled{opacity:.3}
+.layout-list>label{margin:10px 0}
+.picker{background:#f5f7f4;padding:14px;border-radius:10px;display:grid;gap:10px}
+.picker img{border-radius:6px;object-fit:cover;height:96px}
+.picker label,.picker p{margin-bottom:12px}
+.admin-main summary{cursor:pointer;font-weight:600}
+.admin-main .room-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.admin-main .room-grid .form-grid{grid-template-columns:1fr;padding:14px}
+@media(max-width:900px){
+.admin-shell{display:block}
+.admin-shell .admin-sidebar{position:static;height:auto;padding:12px}
+.admin-brand button{display:block}
+.admin-brand .wordmark{margin:0}
+.admin-links{display:none}
+.admin-links.expanded{display:block}
+.admin-main .form-grid{grid-template-columns:1fr}
+.layout-item>div{margin-left:auto}
+}
+.setup-panel{padding:18px 22px;background:white;border:1px solid #dce3dd;border-radius:15px}
+.setup-panel h2{margin-top:0}
+.setup-panel>a,.setup-panel summary{display:block;padding:11px 0;border-top:1px solid #e6ebe5}
+.setup-panel>a{text-decoration:underline;text-underline-offset:3px}
+.setup-panel summary{display:list-item}
+.setup-panel .quick-links{text-transform:capitalize}

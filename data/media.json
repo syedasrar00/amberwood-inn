@@ -1,0 +1,66 @@
+[
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.00 PM.jpeg",
+    "category": "hotel",
+    "name": "daytime-exterior",
+    "alt": "Amberwood Inn across its lawn under a cloudy sky",
+    "position": "50% 62%",
+    "src": "/images/hotel/daytime-exterior.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.00 PM (1).jpeg",
+    "category": "garden",
+    "name": "lawn-seating",
+    "alt": "Wicker seating and a parasol on the hotel lawn",
+    "position": "53% 64%",
+    "src": "/images/garden/lawn-seating.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.02 PM.jpeg",
+    "category": "interiors",
+    "name": "staircase",
+    "alt": "Carved arch above the staircase and chandelier",
+    "position": "50% 58%",
+    "src": "/images/interiors/staircase.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.03 PM.jpeg",
+    "category": "rooms",
+    "name": "traditional-bedroom",
+    "alt": "Guest bedroom with a chandelier and carved wooden seating",
+    "position": "52% 59%",
+    "src": "/images/rooms/traditional-bedroom.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.01 PM (1).jpeg",
+    "category": "rooms",
+    "name": "amber-headboard",
+    "alt": "Guest bed with a tufted amber headboard and wooden flooring",
+    "position": "46% 62%",
+    "src": "/images/rooms/amber-headboard.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.02 PM (1).jpeg",
+    "category": "rooms",
+    "name": "beige-bedroom",
+    "alt": "Beige guest bed framed by patterned curtains",
+    "position": "50% 64%",
+    "src": "/images/rooms/beige-bedroom.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.50.02 PM (2).jpeg",
+    "category": "hotel",
+    "name": "entrance-sign",
+    "alt": "Amberwood Inn sign over the entrance gate",
+    "position": "50% 66%",
+    "src": "/images/hotel/entrance-sign.webp"
+  },
+  {
+    "source": "WhatsApp Image 2026-12-11 at 9.49.57 PM.jpeg",
+    "category": "seasonal",
+    "name": "winter-evening",
+    "alt": "Hotel exterior lit on a snowy evening",
+    "position": "48% 65%",
+    "src": "/images/seasonal/winter-evening.webp"
+  }
+]
