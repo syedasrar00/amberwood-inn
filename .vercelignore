@@ -1,0 +1,8 @@
+.env*
+.npm-cache/
+artifacts/
+data/images/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log

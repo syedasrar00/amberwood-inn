@@ -4,7 +4,7 @@ Amberwood Inn uses Next.js 16 App Router with React 19, TypeScript, Tailwind, Mo
 
 ## Windows setup
 
-Use Node.js 22 or newer and PowerShell.
+Use Node.js 22.x and PowerShell.
 
 ```powershell
 npm.cmd install
@@ -66,7 +66,12 @@ Default tests include an embedded PostgreSQL schema and RLS harness. Specify `TE
 
 ## Vercel, DNS and backups
 
-Import the repository as a Next.js project, use Node.js 22 or newer, and set Preview and Production environment variables independently. Deploy Preview first. Add the custom domain in Vercel, point DNS at the records Vercel provides, then update the site origin and Auth allowlist. Verify HTTPS, the sitemap, reservation confirmations and email sender authentication on the final hostname.
+Import the repository root into Vercel. Keep the Next.js output directory automatic. The project selects Node.js 22.x, installs with `npm ci` and runs `npm run build`. Include `data/media.json` and `public/images` in the repository. The original photos under `data/images` are unnecessary for deployment.
+
+1. In Project Settings → Environment Variables, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and the server-only `SUPABASE_SECRET_KEY` separately for Preview and Production. Use a dedicated staging Supabase project for Preview. Do not upload the local .env file or PostgreSQL password. Builds never migrate or seed the database.
+2. Enable Vercel system environment variables. Leave `NEXT_PUBLIC_SITE_URL` unset for automatic preview URLs. Production defaults to the Vercel production hostname. For a custom domain, configure DNS using the records Vercel supplies and set the Production override to the full HTTPS origin. Never copy the localhost example into Vercel.
+3. Configure Supabase Auth Site URL and the exact `/auth/recovery` callback for each environment. For a stable preview callback, use a branch domain and set its matching Preview origin. Configure optional email and Turnstile variables as described above.
+4. Deploy Preview first. Check the homepage, sitemap, admin login, media library and enquiries against staging. Rebuild after changing environment variables. Verify HTTPS and recovery links on the final domain.
 
 Schedule regular database backups appropriate to the project plan and verify restoration into a disposable project. Back up Storage objects separately from PostgreSQL. Document retention and access procedures for guest data before accepting live enquiries.
 

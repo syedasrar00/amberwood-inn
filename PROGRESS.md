@@ -56,3 +56,6 @@ No disposable project confirmed. No publication, content saves, real uploads, me
 
 Added a validated availability request when no room categories are public, retaining homepage dates and counts and using contact enquiries without reserving inventory. Added rooms and footer contact links, dashboard setup checks, unresolved message count and individual registration of existing website photos from the approved manifest.
 Lint, TypeScript, isolated build, 15 local tests and 13 public browser checks passed. Verified successful form submission and payload with a local mock Supabase endpoint. Skipped live database mutations, concurrency test, actual delivery, authenticated photo registration and deployment. No development room or unverified hotel details were published. Real inventory, rates, contact details and optional content require hotel verification.
+
+## Vercel deployment configuration
+Added Next.js preset, npm ci, Node 22.x, CLI exclusions, origin fallback and admin photo tracing. Updated README. Lint and local production build passed. Verified simulated preview and production origins in separate processes and all eight approved images in the media function trace. No hosted deployment, remote configuration changes or live tests.
