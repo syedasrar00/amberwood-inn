@@ -14,7 +14,8 @@ const config: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
   images: { remotePatterns: host ? [new URL('/storage/v1/object/public/hotel-media/**', host)] : [] },
   async headers() {
-    return [{source:'/:path*',headers:[
+    const excluded=process.env.VERCEL_ENV==='preview'?['/:path*']:['/admin/:path*','/auth/:path*','/api/:path*','/reservation/success/:path*'];
+    return [...excluded.map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]})),{source:'/:path*',headers:[
       {key:'X-Content-Type-Options',value:'nosniff'},
       {key:'X-Frame-Options',value:'DENY'},
       {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},

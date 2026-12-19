@@ -18,3 +18,15 @@ Sign in with an administrator account. Staff retain access to operations only.
 - [WordPress revisions](https://wordpress.org/documentation/article/revisions/) informed the recommendation to separate pending edits from live content. Prioritize authenticated preview, version comparison and restore before scheduled publishing. Current drafts do not preserve a separate published version.
 - For seasonal hotel operations, add date-limited offer banners, expiration reminders and availability-aware promotion links. Keep offers separate from nightly pricing rules.
 - Replace remaining advanced branding and social JSON fields with color and URL controls. Add a publication checklist for missing images, outdated contact information and broken links.
+
+## Editing what guests see
+
+Open Website preview and choose Edit on the current photo or text. Location links open the public page. In Media, each website photo lists its uses. Choose the use you want to change. An image shared between a homepage gallery tile and the full gallery updates in both places. The same image used in a slide or page header has a separate editor.
+
+For built-in website content, saving with publication unchecked creates a draft. Check Publish this replacement and save to apply the change. Unpublish a built-in replacement to restore its original content. Manage saved records contains drafts and archived entries. A published entry changes immediately when saved with Published checked.
+
+## Search visibility
+
+Edit the SEO title and description under Pages & policies for each public page. For the homepage, use Sections → Welcome and edit the SEO fields on the published introduction. Leave fields empty for generated text. The public room title and description supply the room detail metadata. Replace sample photos and change any sample- or development-room slug before launching a real listing. Those slugs are excluded from indexing and the sitemap.
+
+Keep the verified hotel name, address, telephone, social links and logo current in Settings. The site uses these public fields in Hotel structured data. Avoid adding unverified prices or reviews. The public sitemap is at /sitemap.xml.

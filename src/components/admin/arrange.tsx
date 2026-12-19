@@ -1,10 +1,12 @@
 'use client';
+import {HotelPhoto} from '@/components/public/photo';
+import type {Photo} from '@/features/content/public';
 import {useState} from 'react';
 import Link from 'next/link';
 import {ArrowUp,ArrowDown} from 'lucide-react';
 import {saveLayout} from '@/features/administration/actions';
 import type {LayoutSettings} from '@/features/content/layout';
-type Item={key:string;visible:boolean;label:string;id?:string;draft?:boolean};
+type Item={image?:Photo;title?:string;key:string;visible:boolean;label:string;id?:string;draft?:boolean};
 const sources:Record<string,string>={hero:'hero',rooms:'rooms',garden:'amenities',gallery:'gallery',testimonials:'testimonials',experiences:'experiences',faqs:'faqs'};
 export function Arrange({initial,version,settings}:{initial:Item[];version:string;settings:LayoutSettings}){
  const [items,setItems]=useState(initial);
@@ -14,9 +16,9 @@ export function Arrange({initial,version,settings}:{initial:Item[];version:strin
  setItems(next);
  }
  return <form action={saveLayout.bind(null,version)} className="layout-list">
- {items.map(({key,label,id,visible,draft},i)=><div key={key} className="layout-item">
+ {items.map(({key,label,id,visible,draft,image,title},i)=><div key={key} className="layout-item">
  <input type="hidden" name="order" value={key}/>
- <label><input type="checkbox" name="visible" value={key} checked={visible} onChange={()=>setItems(items.map(item=>item.key===key?{...item,visible:!visible}:item))}/>{label}{draft?' · Draft':''}</label>
+ <label>{image&&<HotelPhoto image={image} sizes="80px"/>}<input type="checkbox" name="visible" value={key} checked={visible} onChange={()=>setItems(items.map(item=>item.key===key?{...item,visible:!visible}:item))}/><span>{label}{title&&title!==label&&<small>{title}</small>}</span>{draft?' · Draft':''}</label>
  <div>{Object.hasOwn(sources,key)&&<Link href={'/admin/'+sources[key]}>Items</Link>}
  {!['hero','search'].includes(key)&&<Link href={'/admin/content?'+(id?'edit='+id:'slot='+key)+'#editor'}>Edit</Link>}
  <button type="button" aria-label={'Move '+label+' up'} disabled={!i} onClick={()=>move(i,-1)}><ArrowUp size={17}/></button>

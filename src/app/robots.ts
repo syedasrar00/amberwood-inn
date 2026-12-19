@@ -1,3 +1,7 @@
 import type {MetadataRoute} from 'next';
-export default function robots():MetadataRoute.Robots{return {rules:{userAgent:'*',allow:'/',disallow:['/admin','/auth','/api']},sitemap:new URL('/sitemap.xml',process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000').toString()};}
+import {absolute,preview} from '@/features/content/seo';
 
+export default function robots():MetadataRoute.Robots{
+ if(preview)return {rules:{userAgent:'*',disallow:'/'}};
+ return {rules:{userAgent:'*',allow:'/',disallow:['/admin/','/auth/','/api/','/reservation/success/']},sitemap:absolute('/sitemap.xml')};
+}

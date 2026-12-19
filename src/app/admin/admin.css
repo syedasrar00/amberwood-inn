@@ -69,3 +69,16 @@
 .upload-previews{margin:12px 0;overflow-wrap:anywhere}
 .picker figcaption{margin-top:10px;font-size:13px}
 .admin-table .photo{width:100px;height:68px;min-height:0;border-radius:7px}
+.where-used{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.where-used a{display:inline-block;font-size:12px;color:#204c38;background:#e5f0e7;border-radius:6px;padding:6px 10px;font-weight:600;overflow-wrap:anywhere}
+.where-used a:hover{text-decoration:underline}
+.live-cards .preview-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.live-cards .preview-copy{padding:14px 18px 18px}
+.other-records{margin:14px 0}
+.other-records summary{padding:12px}
+.photo-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.admin-main .photo-compare figure img{aspect-ratio:16/10;object-fit:cover}
+.admin-main .current-label{font:600 14px var(--body);margin:16px 0}
+.layout-list .layout-item .photo{width:76px;min-height:55px;border-radius:6px}
+.layout-list .layout-item label small{display:block;font-weight:400}
+.live-cards:empty{display:none}

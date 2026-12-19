@@ -5,7 +5,7 @@ import {useRef,useState,useTransition} from 'react';
 import {uploadOne} from '@/features/administration/actions';
 import {MAX_UPLOAD_BYTES} from '@/features/media/validation';
 export type Asset={id:string;label:string;src:string};
-export function ImagePicker({name,label,assets,value,room=false}:{name:string;label:string;assets:Asset[];value:string;room?:boolean}){
+export function ImagePicker({name,label,assets,value,original,room=false}:{name:string;label:string;assets:Asset[];value:string;original?:{src:string;alt:string;position:string};room?:boolean}){
  const [files,setFiles]=useState<File[]>([]);
  const [id,select]=useState(value);
  const [added,setAdded]=useState<Asset[]>([]);
@@ -34,8 +34,10 @@ export function ImagePicker({name,label,assets,value,room=false}:{name:string;la
  });
  }
  return <div className="picker wide">
- {current&&<figure><Image width={620} height={350} src={current.src} alt={current.label} unoptimized/>
- <figcaption>{current.label} ? {id===value?'Saved selection':'Selected in library. Save the form to apply.'}</figcaption></figure>}
+ <div className="photo-compare">
+ {original&&<figure><Image width={620} height={350} src={original.src} alt={original.alt} unoptimized style={{objectPosition:original.position}}/><figcaption>Currently on the website</figcaption></figure>}
+ {current&&current.src!==original?.src&&<figure><Image width={620} height={350} src={current.src} alt={current.label} unoptimized/><figcaption>{current.label} &middot; {id===value?'Saved selection':'New selection'}</figcaption></figure>}
+ </div>
  <label>{label}<select name={name} value={id} onChange={event=>select(event.target.value)}><option value="">No image</option>{list.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
  <details><summary>Upload a new photo</summary>
  <p>Approved photos only. Uploading adds the image to the public library immediately. Save the record to use it here.</p>

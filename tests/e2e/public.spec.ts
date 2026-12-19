@@ -117,3 +117,24 @@ test('guests can request availability without a published category',async({page}
  await page.getByRole('button',{name:'Ask about availability'}).click();
  await expect(page.getByText('Choose a stay of 1 to 90 nights.')).toBeVisible();
 });
+
+test('search crawlers receive canonical public URLs and noindex for missing pages',async({browser,baseURL})=>{
+ const context=await browser.newContext({baseURL,javaScriptEnabled:false,userAgent:'Googlebot'});
+ try{
+  const page=await context.newPage();
+  for(const path of ['/?slide=2','/rooms?sort=low','/reservation?adults=2','/gallery','/contact','/about','/amenities','/privacy-policy']){
+   await page.goto(path);
+   const canonical=await page.locator('link[rel=canonical]').getAttribute('href');
+   expect(new URL(canonical!).pathname).toEqual(path.split('?')[0]);
+   expect(new URL(canonical!).search).toBe('');
+   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content',canonical!);
+   await expect(page.locator('meta[name=description]')).toHaveAttribute('content',/.+/);
+   await expect(page.locator('h1')).toHaveCount(1);
+   const graph=JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+   expect(graph['@graph'][0]['@type']).toEqual('Hotel');
+  }
+  await page.goto('/unpublished-route-seo-check');
+  await expect(page.locator('meta[name=robots]').first()).toHaveAttribute('content',/noindex/);
+  await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
+ }finally{await context.close()}
+});

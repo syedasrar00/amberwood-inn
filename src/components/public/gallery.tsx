@@ -17,7 +17,7 @@ export function Gallery({images,filters=true}:{images:Photo[];filters?:boolean})
  const current=visible[index];
  function move(delta:number){setIndex(i=>(i+delta+visible.length)%visible.length)}
  return <>{filters&&<div className="gallery-filters" aria-label="Filter photographs">{categories.map(name=><button type="button" aria-pressed={name===category} key={name} onClick={()=>{setCategory(name);setIndex(0)}}>{name}</button>)}</div>}
- <Reveal key={category} className="gallery-grid" variant="stagger">{visible.map((item,i)=><button type="button" key={item.src+i} aria-label={'View '+item.alt} onClick={()=>{setIndex(i);dialog.current?.showModal()}}><HotelPhoto image={item} sizes="(max-width: 720px) 47vw, 26vw"/><span className="gallery-icon"><Maximize2 size={20}/></span></button>)}</Reveal>
+ <Reveal key={category} className="gallery-grid" variant="stagger">{visible.map((item,i)=><button type="button" id={'photo-'+(i+1)} key={item.src+i} aria-label={'View '+item.alt} onClick={()=>{setIndex(i);dialog.current?.showModal()}}><HotelPhoto image={item} sizes="(max-width: 720px) 47vw, 26vw"/><span className="gallery-icon"><Maximize2 size={20}/></span></button>)}</Reveal>
  <dialog ref={dialog} className="lightbox" aria-label="Hotel photographs" onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
  {current&&<div className="lightbox-inner" onTouchStart={e=>{start.current=e.touches[0].clientX}} onTouchEnd={e=>{if(start.current!==null&&Math.abs(e.changedTouches[0].clientX-start.current)>45)move(e.changedTouches[0].clientX<start.current?1:-1);start.current=null}}>
  <button type="button" className="close" autoFocus aria-label="Close image" onClick={()=>dialog.current?.close()}><X/></button>

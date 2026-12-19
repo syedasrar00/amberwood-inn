@@ -12,9 +12,9 @@ import type {Photo} from '@/features/content/public';
 type Slide={image:Photo;caption:string;label:string;title:string;accent?:string;description:string;action:{href:string;label:string}};
 const slideDuration=6500;
 
-export function HeroSlides({slides}:{slides:Slide[]}){
- const [index,setIndex]=useState(0);
- const [paused,setPaused]=useState(false);
+export function HeroSlides({slides,initial}:{slides:Slide[];initial?:number}){
+ const [index,setIndex]=useState(initial??0);
+ const [paused,setPaused]=useState(initial!==undefined);
  const [hovered,setHovered]=useState(false);
  const reduce=useReducedMotion();
  const start=useRef<number|null>(null);
@@ -34,7 +34,7 @@ export function HeroSlides({slides}:{slides:Slide[]}){
  },[rotating,index,slides.length]);
  function select(position:number){setPaused(true);setIndex(position);}
  function step(direction:number){select((index+direction+slides.length)%slides.length);}
- return <section className="hero immersive-hero" aria-labelledby="hero-heading"
+ return <section id="home-hero" className="hero immersive-hero" aria-labelledby="hero-heading"
   onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}}
   onPointerLeave={()=>setHovered(false)}
   onFocusCapture={event=>{if(!event.target.hasAttribute('data-hero-rotation'))setPaused(true);}}

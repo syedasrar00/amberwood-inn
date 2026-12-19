@@ -73,3 +73,20 @@ Configured the requested private notification recipient. Submitted one labeled c
 
 Uploaded five stock photos through the signed-in Media form, then created ten unpublished editorial and room drafts through the respective editors. No published entries modified. The sample room has zero inventory. Media files reside in the public Storage bucket and are labeled Sample only. Use Website preview to edit or remove individual samples, then Media to delete unused photos. Replace stock images and verify all details before publishing. The existing development-room was already published without a cover when checked.
 Reproduced an optimizer rejection of the Supabase host and verified that direct WebP rendering fixes it. Confirmed all five uploads decode after refresh, all ten draft images render in the mobile preview, and the hero thumbnail, editor and pre-upload preview work. No samples visible on home, rooms, gallery or contact. Standard build passed, 17 tests passed, disposable concurrency skipped. Lint had four unrelated warnings in .github/modernize. No deployment or deletion test.
+
+## Reservation enquiry reproduction
+Mobile Chromium with isolated PGlite migrations and local API adapter, email disabled. Jan 15-17 2027, capacity three. Two adults and two children in one room yielded Invalid guest capacity on quote and submission, generic save error and cleared name. Same party in two rooms succeeded, as did two adults in one room and the contact form. Exact reported inputs unknown. No live submissions or email. Normal build restored.
+
+## Homepage enquiry redirect investigation
+Checked both homepage Enquire Now controls on local Chromium. With only contact details and consent, native validation blocked both before a POST. Room card preselected the room, date bar left it empty, both needed dates. No reservations in connected database. An intentionally interrupted request produced the full error page and missing receipt cookie produced Page unavailable. Neither confirmed as the reported cause. No live writes or email.
+
+## Room and pricing sync review
+Read-only comparison of admin Rooms, Pricing, public cards and saved rules. Published sample has zero inventory and base price. Only seasonal rule belongs to archived development category and ends exclusively Dec 19, 2026. Local PGlite confirmed insufficient availability, then zero base after simulated restock, then correct nightly price with matching rule. No connected data changes. This does not establish the earlier full-page error cause.
+
+## Live website content in administration
+Website preview now uses current public selections for slides, homepage sections, gallery tiles, page covers, rooms and published collections. Added per-location editing, current and replacement comparison, media usage links, homepage thumbnails, deep links and independent built-in slide and gallery overrides. Separated saved drafts and removed static editorial suggestions. Existing records were preserved, including the published sample room. Verified signed-in mobile preview, slide 2 deep link, media usage, replacement selection and layout thumbnails without saving live changes. Standard build passed, 20 local tests and 13 isolated public browser tests passed. Disposable DB concurrency skipped. Lint had four unrelated warnings in .github/modernize. No deployment.
+
+## Search optimization
+
+Added public canonical URLs, distinct descriptions, social cards, CMS metadata fallbacks, connected Hotel and WebSite JSON-LD, room breadcrumbs, image sitemap and preview/private indexing controls. The sample and development slugs are excluded from search metadata indexing and the sitemap. No address, ratings or pricing claims added. Documented optional Google verification and production checks.
+Verified rendered HTML with JavaScript disabled, 8 sitemap URLs, 11 image entries and noindex for missing pages (streamed responses may retain HTTP 200). Standard build and 14 isolated public browser tests passed, 24 local tests passed, disposable DB concurrency skipped. Lint has four unrelated warnings in .github/modernize. No live deployment, search property submission or indexing checks.

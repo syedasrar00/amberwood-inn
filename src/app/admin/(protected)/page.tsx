@@ -20,8 +20,7 @@ export default async function Dashboard(){
  {!checks[0].count&&<Link href="/admin/rooms">No published rooms. Verify room details, inventory and rates before publishing to enable estimates.</Link>}
  {!checks[1].count&&<Link href="/admin/media">Add existing website photos to the library or upload approved images.</Link>}
  {(!checks[3].data?.address||!(checks[3].data?.email||checks[3].data?.phone||checks[3].data?.whatsapp))&&<Link href="/admin/settings">Complete the hotel address and guest contact details.</Link>}
- <details><summary>Optional website content</summary><p>Publish verified entries to replace default content or enable additional features.</p>
- <div className="quick-links">{['hero','content','gallery','dining','experiences','testimonials','faqs'].map(key=><Link key={key} href={'/admin/'+key}>{key}</Link>)}</div></details>
+
  </>}</section>}{stats.error?<p role="alert">Hotel metrics could not load.</p>:<>
  <div className="metrics">{Object.entries(metrics).map(([key,label])=><div key={key}><span>{label}</span><strong>{stats.data.metrics[key]}</strong></div>)}</div>
  <h2>Confirmed booking value</h2><p>{totals.map(({currency,total})=>money(total,currency)).join(' · ')||money(0,hotel.currency)}</p><h2>Monthly enquiry trends</h2><Trends data={stats.data.monthly}/></>}

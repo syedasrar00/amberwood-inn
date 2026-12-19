@@ -1,6 +1,6 @@
 'use server';
 import {images} from '../content/public';
-import {reserved,builtins} from '../content/layout';
+import {reserved,builtins,inset} from '../content/layout';
 import {validUpload} from '@/features/media/validation';
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
@@ -33,6 +33,12 @@ export async function saveModule(section:string,id:string|null,form:FormData){
   }
   if(field.type==='json'){
    try {const parsed=JSON.parse(value);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error();values[field.key]=parsed;} catch {fail();}
+   continue;
+  }
+  if(field.type==='media'&&value.startsWith('/images/')){
+   const mediaId=await libraryPhoto(db,value);
+   if(!mediaId)fail();
+   values[field.key]=mediaId;
    continue;
   }
   if((field.type==='room'||field.type==='media')&&!uuid.safeParse(value).success)fail();
@@ -160,7 +166,7 @@ export async function deleteMedia(id:string){
 export async function saveLayout(version:string,form:FormData){
  const {db}=await requireTeam(true);
  const fail=()=>redirect('/admin/layout?error=1');
- const [hotel,rows]=await Promise.all([db.from('hotel_settings').select('sections,updated_at').single(),db.from('site_sections').select('slug')]);
+ const [hotel,rows]=await Promise.all([db.from('hotel_settings').select('sections,updated_at').single(),db.from('site_sections').select('slug').neq('slug',inset)]);
  if(hotel.error||rows.error||hotel.data.updated_at!==version)return fail();
  const allowed=new Set([...Object.keys(builtins),...rows.data.map(row=>String(row.slug))]);
  const order=form.getAll('order').map(String);
@@ -182,13 +188,19 @@ export async function removeEntry(section:string,id:string){
  redirect('/admin/'+section+(error?'?error=1':'?saved=1'));
 }
 
-export async function registerPhoto(form:FormData){
- const {db}=await requireTeam(true);
- const image=images.find(item=>item.src===form.get('src'));
- if(!image)redirect('/admin/media?error=1');
+async function libraryPhoto(db:Awaited<ReturnType<typeof requireTeam>>['db'],src:string){
+ const image=images.find(item=>item.src===src);
+ if(!image)return null;
+ const existing=await db.from('media_assets').select('id').eq('src',src).maybeSingle();
+ if(existing.data)return existing.data.id;
  const [focal_x,focal_y]=image.position.split(' ').map(value=>parseInt(value,10));
  const {width,height}=await sharp('public'+image.src).metadata();
- const {error}=await db.from('media_assets').insert({src:image.src,category:image.category,alt:image.alt,focal_x,focal_y,width,height,published:true});
+ const {data}=await db.from('media_assets').insert({src,category:image.category,alt:image.alt,focal_x,focal_y,width,height,published:true}).select('id').single();
+ return data?.id;
+}
+export async function registerPhoto(form:FormData){
+ const {db}=await requireTeam(true);
+ const id=await libraryPhoto(db,String(form.get('src')));
  revalidatePath('/admin','layout');
- redirect('/admin/media?'+(error?'error=1':'saved=1'));
+ redirect('/admin/media?'+(id?'saved=1':'error=1'));
 }

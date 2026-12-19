@@ -382,3 +382,4 @@ a,button{cursor:pointer}
  .page-head h1{font-size:clamp(2.25rem,11vw,3rem);overflow-wrap:anywhere;text-wrap:balance}
  .site-header .wordmark{font-size:min(29px,7.6vw)}
 }
+[id^="home-"],.gallery-grid [id^="photo-"]{scroll-margin-top:90px}

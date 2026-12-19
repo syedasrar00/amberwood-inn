@@ -81,3 +81,7 @@ Confirm actual room categories, pricing, inventory, amenities, hotel address, co
 
 The system tracks local inventory and enquiry status. It includes no payment processing or OTA synchronization. Live services require credentials and content approvals. See PROGRESS.md for test results and remaining limitations.
 
+
+## Search deployment
+
+Set NEXT_PUBLIC_SITE_URL to the final HTTPS domain for production. Redirect alternate domains to that host. For optional Google Search Console HTML tag verification set GOOGLE_SITE_VERIFICATION to the token value and rebuild. Preview deployments are excluded from indexing. After launch verify the production property, inspect the homepage and an actual room detail page, and submit /sitemap.xml. Check /robots.txt and the canonical tags on the deployed domain before requesting indexing.
