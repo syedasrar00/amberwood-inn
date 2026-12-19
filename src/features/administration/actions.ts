@@ -59,11 +59,6 @@ export async function saveModule(section:string,id:string|null,form:FormData){
  revalidatePath('/', 'layout');
  redirect('/admin/'+section+'?saved=1');
 }
-export async function removeBlock(id:string){
- const {db}=await requireTeam();
- const {error}=await db.rpc('remove_availability_block',{p_id:uuid.parse(id)});
- redirect('/admin/availability?'+(error?'error=1':'saved=1'));
-}
 export async function transition(id:string,current:string,form:FormData){
  const {db}=await requireTeam();
  const status=form.get('status');
@@ -151,15 +146,6 @@ export async function teamRole(form:FormData){
 
 
 
-export async function deleteMedia(id:string){
- const {db}=await requireTeam(true);
- if(!uuid.safeParse(id).success)redirect('/admin/media?error=1');
- const {data,error}=await db.from('media_assets').delete().eq('id',id).select('storage_path').single();
- if(error)redirect('/admin/media?error=1');
- if(data.storage_path&&(await db.storage.from('hotel-media').remove([data.storage_path])).error)redirect('/admin/media?cleanup=1');
- revalidatePath('/','layout');
- redirect('/admin/media?saved=1');
-}
 
 
 
@@ -177,15 +163,6 @@ export async function saveLayout(version:string,form:FormData){
  if(result.error)return fail();
  revalidatePath('/','layout');
  redirect('/admin/layout?saved=1');
-}
-export async function removeEntry(section:string,id:string){
- const {db}=await requireTeam(true);
- if(!Object.hasOwn(modules,section)||(section!=='rooms'&&!modules[section].fields.some(field=>field.key==='title'))||!uuid.safeParse(id).success)redirect('/admin');
- const draft=db.from(modules[section].table).delete().eq('id',id).eq('published',false);
- if(section==='rooms')draft.eq('slug','sample-guest-room').eq('inventory',0);
- const {error}=await draft.select('id').single();
- revalidatePath('/','layout');
- redirect('/admin/'+section+(error?'?error=1':'?saved=1'));
 }
 
 async function libraryPhoto(db:Awaited<ReturnType<typeof requireTeam>>['db'],src:string){

@@ -82,3 +82,13 @@
 .layout-list .layout-item .photo{width:76px;min-height:55px;border-radius:6px}
 .layout-list .layout-item label small{display:block;font-weight:400}
 .live-cards:empty{display:none}
+.record-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-main .delete-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border-radius:8px;font-weight:600;font-size:13px;color:#9a302a;vertical-align:middle}
+.admin-main .delete-link:hover{background:#fff0ed}
+.admin-main .delete-dialog{margin:auto;width:min(440px,calc(100vw - 32px));max-height:90dvh;padding:clamp(18px,4vw,28px);border:0;border-radius:16px;background:white;color:#17291f;text-align:left;white-space:normal;overflow-wrap:anywhere;box-shadow:0 18px 80px #142f2933}
+.delete-dialog::backdrop{background:#10262199}
+.admin-main .delete-dialog h2{margin:0 0 12px;line-height:1.35}
+.delete-dialog p+p{margin-top:8px}
+.delete-dialog .actions{margin-top:22px;justify-content:flex-end}
+.admin-main .button.confirm-delete{background:#9a302a;color:white}
+.delete-dialog button:disabled{cursor:wait;opacity:.65}

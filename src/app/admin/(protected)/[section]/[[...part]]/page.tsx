@@ -1,3 +1,4 @@
+import {DeleteButton} from '@/components/admin/delete-button';
 import {website} from '@/features/content/website';
 import {LiveCards} from '@/components/admin/live-cards';
 import {HotelPhoto} from '@/components/public/photo';
@@ -8,7 +9,7 @@ import {notFound,redirect} from 'next/navigation';
 import {z} from 'zod';
 import {requireTeam} from '@/lib/auth';
 import {modules} from '@/features/administration/modules';
-import {removeBlock,teamRole,removeEntry} from '@/features/administration/actions';
+import {teamRole} from '@/features/administration/actions';
 import {Fields} from '@/components/admin/fields';
 import {hotelDate} from '@/features/reservations/validation';
 import {settings} from '@/features/content/public';
@@ -29,8 +30,16 @@ export default async function ModulePage({params,searchParams}:Props){
  }
  const imageOptions=(media.data??[]).map(item=>({id:item.id,label:item.alt,src:item.src,position:item.focal_x+'% '+item.focal_y+'%'}));
  const roomOptions=(rooms.data??[]).map(item=>({id:item.id,label:item.name}));
+ function deletion(row:Record<string,unknown>){
+  if(section==='enquiries'&&(role!=='admin'||!row.resolved))return null;
+  const room=roomOptions.find(option=>option.id===row.room_id)?.label||'Room';
+  const label=section==='pricing'||section==='availability'
+   ?[room,row.kind||row.reason,row.start_date+' to '+row.end_date].join(' / ')
+   :section==='enquiries'?'message from '+row.full_name+' ('+String(row.created_at).slice(0,10)+')':String(row.name||row.title);
+  return <DeleteButton section={section} id={String(row.id)} version={String(row.updated_at)} label={label} published={Boolean(row.published)}/>;
+ }
  const formProps={section,media:imageOptions,rooms:roomOptions};
- const heading=<><nav aria-label="Breadcrumb"><Link className="underline" href="/admin">Dashboard</Link> / {definition.title}</nav><h1>{definition.title}</h1>{definition.fields.some(field=>field.type==='media')&&<div className="quick-links"><Link href={'/admin/preview#'+section}>Preview saved entries</Link></div>}{query.saved&&<p role="status" className="notice">Changes saved.</p>}{query.error&&<p role="alert" className="form-error">The change could not be saved. Review the values or check whether the record conflicts with an existing one.</p>}</>;
+ const heading=<><nav aria-label="Breadcrumb"><Link className="underline" href="/admin">Dashboard</Link> / {definition.title}</nav><h1>{definition.title}</h1>{definition.fields.some(field=>field.type==='media')&&<div className="quick-links"><Link href={'/admin/preview#'+section}>Preview saved entries</Link></div>}{query.deleted&&<p role="status" className="notice">Record deleted.</p>}{query.saved&&<p role="status" className="notice">Changes saved.</p>}{query.error&&<p role="alert" className="form-error">The change could not be saved. Review the values or check whether the record conflicts with an existing one.</p>}</>;
  if(part.length){
   if(section!=='rooms')notFound();
   if(part.length===1&&part[0]==='new')return <>{heading}<h2>Create room category</h2><Fields {...formProps}/></>;
@@ -42,7 +51,7 @@ export default async function ModulePage({params,searchParams}:Props){
    db.from('room_images').select('media_id').eq('room_id',part[0]).order('display_order'),
    db.from('room_amenities').select('amenity_id').eq('room_id',part[0]),
   ]);
-  return <>{heading}<h2 id="editor">Edit {data.name}</h2><LiveCards editing items={placements.filter(item=>item.slug===data.slug)}/><Fields {...formProps} row={data} current={placements.find(item=>item.slug===data.slug&&!item.extra)}/><RoomAssociations room={data.id} media={imageOptions} amenities={(amenities.data??[]).map(item=>({id:item.id,label:item.title}))} selectedMedia={(roomImages.data??[]).map(item=>item.media_id)} selectedAmenities={(roomAmenities.data??[]).map(item=>item.amenity_id)}/></>;
+  return <>{heading}<h2 id="editor">Edit {data.name}</h2><LiveCards editing items={placements.filter(item=>item.slug===data.slug)}/><Fields {...formProps} row={data} current={placements.find(item=>item.slug===data.slug&&!item.extra)}/>{deletion(data)}<RoomAssociations room={data.id} media={imageOptions} amenities={(amenities.data??[]).map(item=>({id:item.id,label:item.title}))} selectedMedia={(roomImages.data??[]).map(item=>item.media_id)} selectedAmenities={(roomAmenities.data??[]).map(item=>item.amenity_id)}/></>;
  }
  if(definition.singleton){
   const {data,error}=await db.from(definition.table).select('*').eq('id',true).single();
@@ -69,13 +78,14 @@ export default async function ModulePage({params,searchParams}:Props){
  {section==='rooms'&&<Link className="button dark" href="/admin/rooms/new">Add room</Link>}
  {placements.length>0&&<><h2>On the website</h2><LiveCards items={placements}/></>}
  {editorial&&<div className="quick-links"><Link href={'/admin/'+section+'#editor'}>+ Add record</Link></div>}
+ {section==='enquiries'&&role==='admin'&&<p>Mark a message resolved to enable deletion.</p>}
  {section==='users'&&<form action={teamRole} className="form-grid"><label>Supabase Auth user ID<input name="id" required/></label><label>Role<select name="role"><option value="staff">Staff</option><option value="admin">Admin</option></select></label><button className="button dark">Assign role</button></form>}
  {hotel&&<><h2>Daily availability</h2><form className="filters"><label className="field">Room<select name="room" defaultValue={query.room} required><option value="">Choose a room</option>{roomOptions.map(room=><option key={room.id} value={room.id}>{room.label}</option>)}</select></label><label className="field">From<input type="date" name="date" defaultValue={query.date||hotelDate(hotel.timezone)} required/></label><button className="button dark">View 14 days</button></form>{daily?.error&&<p role="alert">Availability could not load.</p>}{daily?.data&&<div className="metrics">{daily.data.map((row:{day:string;available:number})=><div key={row.day}>{row.day}<strong>{row.available}</strong></div>)}</div>}<h2>Maintenance blocks</h2></>}
  {searchColumn&&<form className="filters"><label className="field">Search<input name="q" defaultValue={query.q}/></label><button className="button outline">Search</button></form>}
- {error?<p role="alert">Records could not load.</p>:data?.length?<div className="admin-table"><table><thead><tr>{keys.map(key=><th key={key}>{key.replaceAll('_',' ')}</th>)}{!definition.readonly&&<th>Actions</th>}</tr></thead><tbody>{data.map(row=><tr key={row.id}>{keys.map(key=><td key={key}>{key==='photo'?(()=>{const asset=imageOptions.find(item=>item.id===(row.cover_id||row.media_id));return asset?<HotelPhoto image={{...asset,alt:asset.label}}/>:'No image'})():key==='room_id'?roomOptions.find(room=>room.id===row[key])?.label||'Room unavailable':key==='published'?<span className={row[key]?'badge live':'badge'}>{row[key]?'Published':'Draft'}</span>:typeof row[key]==='boolean'?row[key]?'Yes':'No':String(row[key]??'—')}</td>)}{!definition.readonly&&<td>{section==='availability'?<details><summary>Remove block</summary><form action={removeBlock.bind(null,row.id)}><button className="button outline">Confirm removal</button></form></details>:<Link href={section==='rooms'?'/admin/rooms/'+row.id+'/edit':href(page)+'&edit='+row.id+'#editor'}>Edit</Link>}</td>}</tr>)}</tbody></table></div>:<p className="notice">No records found.</p>}
+ {error?<p role="alert">Records could not load.</p>:data?.length?<div className="admin-table"><table><thead><tr>{keys.map(key=><th key={key}>{key.replaceAll('_',' ')}</th>)}{!definition.readonly&&<th>Actions</th>}</tr></thead><tbody>{data.map(row=><tr key={row.id}>{keys.map(key=><td key={key}>{key==='photo'?(()=>{const asset=imageOptions.find(item=>item.id===(row.cover_id||row.media_id));return asset?<HotelPhoto image={{...asset,alt:asset.label}}/>:'No image'})():key==='room_id'?roomOptions.find(room=>room.id===row[key])?.label||'Room unavailable':key==='published'?<span className={row[key]?'badge live':'badge'}>{row[key]?'Published':'Draft'}</span>:typeof row[key]==='boolean'?row[key]?'Yes':'No':String(row[key]??'—')}</td>)}{!definition.readonly&&<td><div className="record-actions">{section!=='availability'&&<Link href={section==='rooms'?'/admin/rooms/'+row.id+'/edit':href(page)+'&edit='+row.id+'#editor'}>Edit</Link>}{deletion(row)}</div></td>}</tr>)}</tbody></table></div>:<p className="notice">No records found.</p>}
  <div className="actions">{page>1&&<Link className="button outline" href={href(page-1)}>Previous</Link>}{(count??0)>page*20&&<Link className="button outline" href={href(page+1)}>Next</Link>}</div>
  {!definition.readonly&&section!=='rooms'&&(section!=='enquiries'||selected)&&<><h2 id="editor">{selected||target?'Edit '+(current?.title||selected?.title):'Add record'}</h2>
  {current&&<><h3 className="current-label">Currently on the website</h3><LiveCards editing items={[current]}/></>}
- <Fields key={String(selected?.id||slot?.slug||'new')} {...formProps} row={selected||slot} current={current}/>{editorial&&selected&&!selected.published&&<details className="notice"><summary>Delete draft</summary><form action={removeEntry.bind(null,section,selected.id)}><button className="button outline">Permanently delete {selected.title}</button></form></details>}</>}
+ <Fields key={String(selected?.id||slot?.slug||'new')} {...formProps} row={selected||slot} current={current}/>{selected&&deletion(selected)}</>}
  </>;
 }

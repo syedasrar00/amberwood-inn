@@ -30,3 +30,11 @@ For built-in website content, saving with publication unchecked creates a draft.
 Edit the SEO title and description under Pages & policies for each public page. For the homepage, use Sections → Welcome and edit the SEO fields on the published introduction. Leave fields empty for generated text. The public room title and description supply the room detail metadata. Replace sample photos and change any sample- or development-room slug before launching a real listing. Those slugs are excluded from indexing and the sitemap.
 
 Keep the verified hotel name, address, telephone, social links and logo current in Settings. The site uses these public fields in Hotel structured data. Avoid adding unverified prices or reviews. The public sitemap is at /sitemap.xml.
+
+## Deleting records
+
+Use Delete beside Edit in a saved record list or open Website preview and expand Manage saved records. Check the name in the confirmation dialog. Cancel or press Escape to leave the record unchanged. Delete permanently removes the saved record. Deleting a published replacement can bring back the original website content. Use Homepage layout to hide a built-in section.
+
+Deleting a gallery entry leaves the image in Media. Delete an unused upload separately in Media. Replace linked images and remove amenity assignments first. A room with reservations or other linked records cannot be deleted. Archive it to keep its history. Pricing changes apply to future quotes. Team members with availability access can still remove maintenance blocks.
+
+Administrators can delete resolved contact messages after migration 202612190002_resolved_enquiries.sql is installed. Mark the message resolved and save first. Delivery history is retained. Reservation and audit history remain protected.

@@ -112,3 +112,30 @@ it('restricts editorial writes and validates homepage configuration',async()=>{
  expect((await db.query("select slug from site_sections")).rows).toEqual([{slug:'offer'}]);
  await db.exec('reset role');
 });
+
+it('only lets admins delete resolved contacts and keeps delivery and audit history',async()=>{
+ const {rows:[{id}]}=await db.query<{id:string}>("insert into contact_enquiries(full_name,email,message) values('Test Guest','test@example.com','An example message') returning id");
+ await db.query("insert into notification_logs(contact_id,kind,status) values($1,'contact','sent')",[id]);
+ try{
+  await db.exec(`set role authenticated;select set_config('request.jwt.claim.sub','${admin}',false)`);
+  const remove=()=>db.query('delete from contact_enquiries where id=$1 returning id',[id]);
+  expect((await remove()).rows).toEqual([]);
+  await db.query('update contact_enquiries set resolved=true where id=$1',[id]);
+  await db.exec(`select set_config('request.jwt.claim.sub','${staff}',false)`);
+  expect((await remove()).rows).toEqual([]);
+  await db.exec(`select set_config('request.jwt.claim.sub','${admin}',false)`);
+  expect((await remove()).rows).toEqual([{id}]);
+  expect((await db.query("select contact_id from notification_logs where kind='contact'")).rows).toEqual([{contact_id:null}]);
+  expect((await db.query("select actor_id from audit_logs where action='DELETE' and target=$1",['contact_enquiries:'+id])).rows).toEqual([{actor_id:admin}]);
+ }finally{await db.exec('reset role')}
+});
+it('blocks staff, stale deletes and removal of rooms with linked reservations',async()=>{
+ try{
+  await db.exec(`set role authenticated;select set_config('request.jwt.claim.sub','${staff}',false)`);
+  expect((await db.query("delete from site_sections where slug='offer' returning id")).rows).toEqual([]);
+  await db.exec(`select set_config('request.jwt.claim.sub','${admin}',false)`);
+  await expect(db.query('delete from room_types where id=$1',[room])).rejects.toThrow(/foreign key/);
+  expect((await db.query("delete from site_sections where slug='offer' and updated_at='2020-01-01' returning id")).rows).toEqual([]);
+  expect((await db.query("delete from site_sections where slug='offer' returning slug")).rows).toEqual([{slug:'offer'}]);
+ }finally{await db.exec('reset role')}
+});

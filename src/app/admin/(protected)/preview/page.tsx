@@ -1,19 +1,19 @@
+import {DeleteButton} from '@/components/admin/delete-button';
 import {website} from '@/features/content/website';
 import {LiveCards} from '@/components/admin/live-cards';
 import Link from 'next/link';
 import {requireTeam} from '@/lib/auth';
 import {modules} from '@/features/administration/modules';
-import {removeEntry} from '@/features/administration/actions';
 import {HotelPhoto} from '@/components/public/photo';
 import {photo,type Media} from '@/features/content/public';
 
-type PreviewRow={id:string;slug:string;title:string;body:string;published:boolean;archived?:boolean;inventory?:number;media:(Media&{published:boolean})|null};
+type PreviewRow={id:string;updated_at:string;slug:string;title:string;body:string;published:boolean;archived?:boolean;inventory?:number;media:(Media&{published:boolean})|null};
 
 export default async function Preview(){
  const {db}=await requireTeam(true);
  const [live,groups]=await Promise.all([website(),Promise.all(['hero','rooms','content','gallery','pages','amenities','experiences','dining','testimonials','faqs'].map(async section=>{
   const room=section==='rooms';
-  const fields=room?'id,slug,title:name,body:description,inventory,published,archived,media:media_assets!cover_id':'id,slug,title,body,published,media:media_assets';
+  const fields=room?'id,updated_at,slug,title:name,body:description,inventory,published,archived,media:media_assets!cover_id':'id,updated_at,slug,title,body,published,media:media_assets';
   const {data,error}=await db.from(modules[section].table).select(fields+'(src,alt,focal_x,focal_y,published)').order(room?'name':'display_order').overrideTypes<PreviewRow[],{merge:false}>();
   return {section,room,error,rows:data??[]};
  }))]);
@@ -33,9 +33,7 @@ export default async function Preview(){
  {item.media&&!item.media.published&&<span className="badge">Photo hidden</span>}
  <h3>{item.title}</h3><p>{item.body}</p>
  <Link className="button dark" href={edit}>Edit</Link>
- {!item.published&&item.slug.startsWith('sample-')&&(!room||(item.slug==='sample-guest-room'&&item.inventory===0))&&<details><summary>Remove sample</summary>
- <p>This removes this draft and its edits. Photos remain in Media.</p>
- <form action={removeEntry.bind(null,section,item.id)}><button className="button outline">Confirm deletion</button></form></details>}
+ <DeleteButton section={section} id={item.id} version={item.updated_at} label={item.title} published={live}/>
  </div></article>
  })}</div></details>}</section>)}</>
 }

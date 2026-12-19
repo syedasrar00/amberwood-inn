@@ -90,3 +90,8 @@ Website preview now uses current public selections for slides, homepage sections
 
 Added public canonical URLs, distinct descriptions, social cards, CMS metadata fallbacks, connected Hotel and WebSite JSON-LD, room breadcrumbs, image sitemap and preview/private indexing controls. The sample and development slugs are excluded from search metadata indexing and the sitemap. No address, ratings or pricing claims added. Documented optional Google verification and production checks.
 Verified rendered HTML with JavaScript disabled, 8 sitemap URLs, 11 image entries and noindex for missing pages (streamed responses may retain HTTP 200). Standard build and 14 isolated public browser tests passed, 24 local tests passed, disposable DB concurrency skipped. Lint has four unrelated warnings in .github/modernize. No live deployment, search property submission or indexing checks.
+
+## Admin deletion controls
+
+Added confirmation dialogs for saved content, rooms, pricing, images, availability blocks and resolved contacts. Admin role checks, explicit section allowlist, version filters on editable rows, foreign key protections and audit logging. Kept the existing team availability RPC. Migration 202612190002_resolved_enquiries.sql adds resolved-contact deletion and preserves delivery logs. Not applied to hosted Supabase.
+Verified cancel, Escape, version conflict and confirmed deletion in mobile Chromium against an isolated API fixture. Local PostgreSQL role, reference, stale record and audit checks passed. 26 tests passed, disposable concurrency skipped. Lint had four existing warnings in .github/modernize. No real records were deleted or hosted storage modified.
